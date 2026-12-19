@@ -119,9 +119,12 @@ function q(){var g=function(i){return document.getElementById(i).value||'-'},n=+
 var L=EN?['Hi Nivora, I’d like to plan a trip.','Name(s)','Plan','Phone','Email','Guests','Arrival','Departure','Reason','Preferences','Budget','Trip request']:['Hola Nivora, quiero planear un viaje.','Nombre(s)','Plan','Teléfono','Correo','Personas','Llegada','Salida','Motivo','Preferencias','Presupuesto','Solicitud de viaje'];
 var F=['fn','fpl','ft','fe','fp','fa','fs','fm','fr'].map(g).concat(m),t=encodeURIComponent(L[0]+F.map(function(x,i){return '\n'+L[i+1]+': '+x}).join(''));
 document.getElementById('fmail').href='mailto:somosnivora26@gmail.com?subject='+encodeURIComponent(L[11])+'&body='+t;document.getElementById('fwa').href='https://wa.me/526242353453?text='+t}
+var t0=new Date(),td=t0.getFullYear()+'-'+('0'+(t0.getMonth()+1)).slice(-2)+'-'+('0'+t0.getDate()).slice(-2),fa=document.getElementById('fa'),fs=document.getElementById('fs');
+fa.min=td;fs.min=td;fa.addEventListener('change',function(){fs.min=fa.value||td;if(fs.value&&fs.value<fa.value)fs.value=''});
 var EN=false,FID='1FAIpQLScvmdGNQVEKeey3SDVNvZWFEjLZgWMYK8v0RRILkIdEof590A';
 document.getElementById('fsend').onclick=function(){var v=function(i){return document.getElementById(i).value.trim()},ok=document.getElementById('fok'),b=this;ok.hidden=false;
 if(!v('fn')||(!v('ft')&&!v('fe'))){ok.textContent=EN?'Please add your name and a phone or email.':'Escribe tu nombre y un teléfono o correo.';return}
+if(v('fa')&&v('fs')&&v('fs')<v('fa')){ok.textContent=EN?'The departure date must be after the arrival date.':'La fecha de salida debe ser posterior a la de llegada.';return}
 var p=new URLSearchParams(),pl=v('fpl'),d=function(k,x){p.append('entry.'+k,x);var a=x.split('-');if(a.length==3){p.append('entry.'+k+'_year',a[0]);p.append('entry.'+k+'_month',+a[1]);p.append('entry.'+k+'_day',+a[2])}};
 var unk=document.getElementById('fpl').selectedIndex==0;if(!unk)p.append('entry.1819263634',['Esencial','Experiencia','Concierge'][document.getElementById('fpl').selectedIndex-1]);
 p.append('entry.94237998',v('fn'));p.append('entry.774276312',v('ft'));p.append('entry.86364758',v('fe'));p.append('entry.623170970',+v('fp')>5?'O mas':v('fp'));d('623689827',v('fa'));d('1660766778',v('fs'));
